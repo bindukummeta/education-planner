@@ -5300,6 +5300,19 @@
 
     // Family Sync (all guarded — the card is inert if EduSync isn't present).
     if (window.EduSync) {
+      $("sync-password-signin").addEventListener("click", async () => {
+        const email = $("sync-email").value.trim();
+        const password = $("sync-password").value;
+        const errEl = $("sync-error");
+        const showErr = (m) => { if (errEl) { errEl.textContent = m; errEl.hidden = false; } };
+        if (errEl) errEl.hidden = true;
+        if (!email || !password) { showErr("Enter your family email and password."); return; }
+        try {
+          const res = await EduSync.signInWithPassword(email, password);
+          if (res && res.error) showErr("Could not sign in: " + res.error.message);
+          else $("sync-password").value = "";
+        } catch (err) { showErr("Could not sign in: " + (err.message || err)); }
+      });
       $("sync-send-link").addEventListener("click", async () => {
         const email = $("sync-email").value.trim();
         if (!email) return;

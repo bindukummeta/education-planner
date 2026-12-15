@@ -203,6 +203,18 @@
     return sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } });
   }
 
+  // Password sign-in stays inside this app, including an installed phone app.
+  // A magic link opens the system browser, which does not share this session.
+  async function signInWithPassword(email, password) {
+    if (!sb) return { error: { message: "Sync not configured" } };
+    const trimmedEmail = String(email || "").trim();
+    const secret = String(password || "");
+    if (!trimmedEmail || !secret) return { error: { message: "Enter your email and password." } };
+    const res = await sb.auth.signInWithPassword({ email: trimmedEmail, password: secret });
+    if (res && !res.error) applySession(res.data ? res.data.session : null);
+    return res;
+  }
+
   // Fallback for installed PWAs (esp. iOS) where the email link opens the system
   // browser instead of this app: the user pastes the 6-digit code from the same
   // email, and the resulting session lands in THIS context's storage.
@@ -485,6 +497,7 @@
   window.EduSync = {
     init: init,
     signInWithEmail: signInWithEmail,
+    signInWithPassword: signInWithPassword,
     verifyOtpCode: verifyOtpCode,
     signOut: signOut,
     getStatus: getStatus,

@@ -45,7 +45,7 @@ After deploy, `GET /api/public-config` shows this host's `environment` and a Sup
 
 ## 3. Service-worker cache
 
-`service-worker.js` precaches the app shell under the `CACHE` name (currently `eduplanner-v64`). `activate` deletes every other cache. The cache still does not contain a live Supabase binding. v64 adds `sw-boot.js` so the update banner is an external script.
+`service-worker.js` precaches the app shell under the `CACHE` name (currently `eduplanner-v65`). `activate` deletes every other cache. The cache still does not contain a live Supabase binding. v64 adds `sw-boot.js` so the update banner is an external script.
 
 - If this release changes a precached file (`index.html`, `app.js`, `sync.js`, `storage.js`, `report-policy.js`, `privacy.js`, `observability-config.js`, `public-config.js`, `client-report.js`, `sw-boot.js`, `sync-config.js`, styles, icons, manifest, or the worker itself), increment `CACHE` in the same commit.
 - `vercel.json` sends `Cache-Control: public, max-age=0, must-revalidate` for `/service-worker.js` and `/index.html`. Keep that so browsers can see the new worker.

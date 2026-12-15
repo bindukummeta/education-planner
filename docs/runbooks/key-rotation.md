@@ -11,7 +11,7 @@ A previous revision of `sync-config.js` contained a live project URL and anon ke
 
 1. In that environment's Supabase project, create a new anon key and revoke the old one after the deploy below is serving traffic.
 2. Set `SUPABASE_ANON_KEY` on that Vercel environment only. Production Preview stays empty. Staging Preview, if used, gets the staging anon key only.
-3. Redeploy. `GET /api/public-config` is `no-store`, and the service worker does not cache `/api/*`, so a reload picks up the new key. Installed copies do not keep the old key inside `sync-config.js` once `eduplanner-v64` is active.
+3. Redeploy. `GET /api/public-config` is `no-store`, and the service worker does not cache `/api/*`, so a reload picks up the new key. Installed copies do not keep the old key inside `sync-config.js` once `eduplanner-v65` is active.
 4. Confirm Family Sync sign-in on a test account. Then revoke the old anon key if you have not already.
 
 ## Service-role key (`SUPABASE_SERVICE_ROLE_KEY`)

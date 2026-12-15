@@ -136,7 +136,7 @@ async function call(handler, req) {
   const worker = read("service-worker.js");
   const fetchAt = worker.indexOf('self.addEventListener("fetch"');
   const bypass = worker.indexOf('url.pathname.indexOf("/api/") === 0');
-  ok("service worker does not cache api responses", fetchAt !== -1 && bypass > fetchAt && worker.indexOf("eduplanner-v64") !== -1 && worker.indexOf("./public-config.js") !== -1);
+  ok("service worker does not cache api responses", fetchAt !== -1 && bypass > fetchAt && worker.indexOf("eduplanner-v65") !== -1 && worker.indexOf("./public-config.js") !== -1);
   ok("public config endpoint is not a precached asset", worker.indexOf("./api/public-config") === -1);
 
   const html = read("index.html");
@@ -144,7 +144,7 @@ async function call(handler, req) {
   ok("app waits for public config", read("app.js").indexOf("EduPublicConfig.apply") !== -1);
 
   const checklist = read("docs/release-checklist.md");
-  ["check:env", "ENFORCE_ENV=1", "/api/public-config", "docs/environments.md", "docs/operations-roles.md", "docs/runbooks/deployment.md", "docs/runbooks/restore-drill.md", "eduplanner-v64", "ALLOW_PREVIEW_PUBLIC_CONFIG"].forEach((part) => {
+  ["check:env", "ENFORCE_ENV=1", "/api/public-config", "docs/environments.md", "docs/operations-roles.md", "docs/runbooks/deployment.md", "docs/runbooks/restore-drill.md", "eduplanner-v65", "ALLOW_PREVIEW_PUBLIC_CONFIG"].forEach((part) => {
     ok("release checklist mentions " + part, checklist.indexOf(part) !== -1);
   });
 

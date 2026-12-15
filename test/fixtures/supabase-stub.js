@@ -57,6 +57,20 @@
           smoke.otp.push(args && args.email);
           return Promise.resolve({ data: {}, error: null });
         },
+        signInWithPassword: function (args) {
+          smoke.passwords = smoke.passwords || [];
+          smoke.passwords.push(args && args.email);
+          if (!args || args.password !== "smoke-pass") {
+            return Promise.resolve({ data: { session: null }, error: { message: "invalid password" } });
+          }
+          var session = {
+            access_token: TOKEN,
+            user: { id: USER_ID, email: args.email, role: "authenticated" },
+          };
+          writeSession(session);
+          emit("SIGNED_IN", session);
+          return Promise.resolve({ data: { session: session }, error: null });
+        },
         verifyOtp: function (args) {
           var token = args && String(args.token || "").trim();
           if (token !== "123456") {

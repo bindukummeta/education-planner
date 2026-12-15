@@ -772,6 +772,38 @@ async function bootSession(storage) {
   return { EduSync: EduSync, signedOut: () => signedOut, storage: storage };
 }
 
+async function partPassword() {
+  let signedIn = null;
+  const win = {
+    supabase: { createClient: () => ({
+      auth: {
+        onAuthStateChange: () => {},
+        getSession: async () => ({ data: { session: null } }),
+        signInWithPassword: async (args) => {
+          if (args.password !== "correct-password") return { data: { session: null }, error: { message: "invalid" } };
+          signedIn = args.email;
+          return { data: { session: { access_token: "pw-token", user: { id: "user-123", email: args.email } } }, error: null };
+        },
+        signOut: async () => ({}),
+      },
+    }) },
+    EduStore: { onChange: () => {} },
+    addEventListener: () => {},
+  };
+  const EduSync = loadSync(win, {
+    document: { addEventListener: () => {}, hidden: false },
+    location: { origin: "http://localhost", pathname: "/", search: "", hash: "" },
+    history: { replaceState: () => {} },
+  });
+  EduSync.init({ url: "https://ref.supabase.co", anonKey: "anon-key-123" });
+  const missing = await EduSync.signInWithPassword("fam@x.com", "");
+  check("password sign-in rejects a blank password", missing.error && missing.error.message.indexOf("password") !== -1 && signedIn === null);
+  const bad = await EduSync.signInWithPassword("fam@x.com", "wrong");
+  check("password sign-in surfaces a rejected password", bad.error && bad.error.message === "invalid" && EduSync.getStatus().signedIn === false);
+  const ok = await EduSync.signInWithPassword("fam@x.com", "correct-password");
+  check("password sign-in stores the session in this app", !ok.error && signedIn === "fam@x.com" && EduSync.getStatus().signedIn === true && EduSync.getStatus().email === "fam@x.com");
+}
+
 async function partSession() {
   const fresh = await bootSession(memoryStorage({}));
   const freshStatus = await fresh.EduSync.syncNow();
@@ -803,6 +835,7 @@ async function partSession() {
   await partD();
   partE();
   await partF();
+  await partPassword();
   await partSession();
   console.log("sync.test.js: " + passed + " assertions passed");
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -24,7 +24,7 @@ Do this once per environment. Finish staging before production. Use that environ
 
 ## After
 
-Installed copies keep the previous service-worker cache until the update banner runs. This release's cache name is `eduplanner-v64`. It still does not precache a live project binding in `sync-config.js`. Confirm one existing client can show the banner and load the new shell.
+Installed copies keep the previous service-worker cache until the update banner runs. This release's cache name is `eduplanner-v65`. It still does not precache a live project binding in `sync-config.js`. Confirm one existing client can show the banner and load the new shell.
 
 ## Do not
 

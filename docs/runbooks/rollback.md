@@ -17,7 +17,7 @@ Prefer a fail-closed rollback. Wider access is not a recovery step.
 
 Clients keep the cache named in the bad worker until a different `CACHE` name activates. Ship the rollback with its own cache name (the previous name, or a newer rollback name) so `activate` drops the bad cache. `service-worker.js` must stay `Cache-Control: public, max-age=0, must-revalidate` ([../../vercel.json](../../vercel.json)).
 
-`eduplanner-v64` still exists so clients do not keep a precached `sync-config.js` that contained a live Supabase binding. A rollback that restores that file reintroduces the binding. Do not roll back to a commit that puts a URL or anon key in `sync-config.js`. Fix forward instead: empty file, config from `/api/public-config`.
+`eduplanner-v65` still exists so clients do not keep a precached `sync-config.js` that contained a live Supabase binding. A rollback that restores that file reintroduces the binding. Do not roll back to a commit that puts a URL or anon key in `sync-config.js`. Fix forward instead: empty file, config from `/api/public-config`.
 
 ## Database
 
