@@ -3429,13 +3429,15 @@
     // page in turn and merge the extracted questions into one attempts list.
     const blobs = Array.isArray(images) ? images.filter(Boolean) : (images ? [images] : []);
     const attempts = [];
+    const PAGE_TIMEOUT_MS = 45000;
     try {
       const Tesseract = await ensureTesseract();
       onProgress(0.05);
       for (let p = 0; p < blobs.length; p++) {
         let text = "";
+        let timer = null;
         try {
-          const result = await Tesseract.recognize(blobs[p], "eng", {
+          const recognizePromise = Tesseract.recognize(blobs[p], "eng", {
             // Directory paths let the worker auto-pick the best vendored core
             // variant (simd / lstm) for the browser; all four are vendored locally.
             langPath: "vendor/tesseract/lang",
@@ -3448,14 +3450,26 @@
               }
             },
           });
+          const timeoutPromise = new Promise((_, reject) => {
+            timer = setTimeout(() => {
+              const err = new Error("On-device scanning timed out. Your photo is safe — try again, or review by hand.");
+              err.code = "ocr_timeout";
+              reject(err);
+            }, PAGE_TIMEOUT_MS);
+          });
+          const result = await Promise.race([recognizePromise, timeoutPromise]);
           text = (result && result.data && result.data.text) || "";
         } catch (e) {
+          if (e && e.code === "ocr_timeout") throw e;
           // Skip a page that fails; the review UI still offers manual entry.
           text = "";
+        } finally {
+          if (timer) clearTimeout(timer);
         }
         splitQuestions(text).forEach((qtext) => attempts.push(makeAttempt(qtext, subject)));
       }
     } catch (e) {
+      if (e && e.code === "ocr_timeout") throw e;
       // Tesseract itself failed to load — fall through with no attempts.
     }
     onProgress(1);

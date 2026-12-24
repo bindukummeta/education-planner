@@ -291,7 +291,7 @@ function aiHandler(mod, logs, calls) {
   ok("shipped config is opt-in off", read("observability-config.js").indexOf("clientReports: false") !== -1);
   ok("shell loads the reporter before the app", read("index.html").indexOf("client-report.js") < read("index.html").indexOf("app.js"));
   const worker = read("service-worker.js");
-  ok("service worker precaches the reporter", worker.indexOf("eduplanner-v65") !== -1 && worker.indexOf("./client-report.js") !== -1 && worker.indexOf("./report-policy.js") !== -1 && worker.indexOf("./privacy.js") !== -1);
+  ok("service worker precaches the reporter", worker.indexOf("eduplanner-v66") !== -1 && worker.indexOf("./client-report.js") !== -1 && worker.indexOf("./report-policy.js") !== -1 && worker.indexOf("./privacy.js") !== -1);
 
   const alerts = JSON.parse(read("ops/alerts.json"));
   const doc = read("docs/observability.md");

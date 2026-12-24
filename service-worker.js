@@ -1,4 +1,4 @@
-const CACHE = "eduplanner-v65";
+const CACHE = "eduplanner-v66";
 const ASSETS = [
   "./",
   "./index.html",

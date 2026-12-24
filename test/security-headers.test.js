@@ -16,6 +16,8 @@ const scriptSrc = (csp.match(/script-src [^;]+/) || [""])[0];
 ok("csp is present", csp.indexOf("default-src 'self'") !== -1);
 ok("scripts are not inline and the CDN script is hash-pinned",
   scriptSrc.indexOf("unsafe-inline") === -1 &&
+  scriptSrc.indexOf("'unsafe-eval'") === -1 &&
+  scriptSrc.indexOf("'wasm-unsafe-eval'") !== -1 &&
   scriptSrc.indexOf("https://cdn.jsdelivr.net") === -1 &&
   scriptSrc.indexOf("'sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug'") !== -1);
 ok("frames are denied", csp.indexOf("frame-ancestors 'none'") !== -1);

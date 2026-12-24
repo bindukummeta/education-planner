@@ -136,7 +136,7 @@ async function call(handler, req) {
   const worker = read("service-worker.js");
   const fetchAt = worker.indexOf('self.addEventListener("fetch"');
   const bypass = worker.indexOf('url.pathname.indexOf("/api/") === 0');
-  ok("service worker does not cache api responses", fetchAt !== -1 && bypass > fetchAt && worker.indexOf("eduplanner-v65") !== -1 && worker.indexOf("./public-config.js") !== -1);
+  ok("service worker does not cache api responses", fetchAt !== -1 && bypass > fetchAt && worker.indexOf("eduplanner-v66") !== -1 && worker.indexOf("./public-config.js") !== -1);
   ok("public config endpoint is not a precached asset", worker.indexOf("./api/public-config") === -1);
 
   const html = read("index.html");
